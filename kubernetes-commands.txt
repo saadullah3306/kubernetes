@@ -1,0 +1,47 @@
+    1  curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    2  chmod +x kubectl
+    3  sudo mv kubectl /usr/local/bin/kubectl
+    4  kubectl version --client
+    5  curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.21.0/kind-linux-amd64
+    6  chmod +x ./kind
+    7  sudo mv ./kind /usr/local/bin/kind
+    8  kind version
+    9  kind --version
+   10  nano congig.yaml
+   11  kind create cluster --name nginx-cluster --config=config.yaml
+   12  kind create cluster --name nginx-cluster --config=congig.yaml
+   13  kubectl get nodes
+   14  nano deployment.yaml
+   15  kubectl apply -f deployment-yaml
+   16  kubectl apply -f deployment.yaml
+   17  kubectl get deployments
+   18  nano deployment.yaml
+   19  kubectl get deployments
+   20  kubectl scale deployment nginx-deployment --replicas=8
+   21  kubectl get deployments
+   22  kubectl get pods
+   23  nano service.yaml
+   24  kubectl apply -f service.yaml
+   25  clear
+   26  kubectl get svc
+   27  kubectl port-forward --address 0.0.0.0 svc/hello-service 8080:80
+   28  clear
+   29  kubectl port-forward --address 0.0.0.0 svc/hello-service 8080:80
+   30  kubectl get svc
+   31  kubectl describe svc hello-service
+   32  nano service.yaml
+   33  clear
+   34  kubectl get svc
+   35  kubectl port-forward --address 0.0.0.0 svc/hello-service 8080:80
+   36  kubectl port-forward --address 0.0.0.0 svc/nginx-service 8080:80
+   37  kubectl get svc
+   38  nano service.yaml
+   39  kubectl apply -f service.yaml
+   40  kubectl get svc
+   41  kubectl delete svc hello-service
+   42  kubectl get svc
+   43  kubectl apply -f service.yaml
+   44  kubectl get svc
+   45  kubectl port-forward --address 0.0.0.0 svc/nginx-service 8080:80
+   46  git clone https://github.com/saadullah3306/kubernetes.git
+   47  history > kubernetes-commands.txt
